@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>EMAD-WIFI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+
+body{
+  height:100vh;
+  background:#020611;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#eaffff;
+  overflow:hidden;
+}
+
+/* خلفية شبكة */
+.grid{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(rgba(0,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,.05) 1px, transparent 1px);
+  background-size:50px 50px;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{to{background-position:500px 500px}}
+
+/* اللوحة */
+.panel{
+  position:relative;
+  width:90%;
+  max-width:420px;
+  padding:26px;
+  border-radius:22px;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(0,255,255,.35);
+  box-shadow:0 0 35px rgba(0,255,255,.35);
+  text-align:center;
+  z-index:2;
+}
+
+/* دائرة اللوجو */
+.logo-loader{
+  position:relative;
+  width:150px;
+  height:150px;
+  margin:0 auto 10px;
+}
+.loader-ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:3px solid rgba(0,255,255,.15);
+  border-top:3px solid #00ffff;
+  animation:spin 2.2s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.logo-content{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+
+/* مؤشر الإشارة */
+.signal{
+  display:flex;
+  align-items:flex-end;
+  gap:6px;
+}
+.signal span{
+  width:7px;
+  background:rgba(120,240,255,.55);
+  border-radius:3px;
+  animation:signal 1.5s infinite;
+}
+.signal span:nth-child(1){height:10px}
+.signal span:nth-child(2){height:16px;animation-delay:.15s}
+.signal span:nth-child(3){height:22px;animation-delay:.3s}
+.signal span:nth-child(4){height:28px;animation-delay:.45s}
+@keyframes signal{
+  0%,100%{opacity:.35}
+  50%{
+    opacity:1;
+    background:#00ffff;
+    box-shadow:0 0 8px rgba(0,255,255,.9);
+  }
+}
+
+/* نص اللوجو */
+.logo-text .emad{
+  font-size:30px;
+  font-weight:900;
+  color:#00ffff;
+  text-shadow:0 0 14px #00ffff;
+}
+.logo-text .wifi{
+  font-size:20px;
+  font-weight:800;
+  color:#eaffff;
+}
+
+/* عداد */
+.percent{
+  margin-top:6px;
+  font-size:16px;
+  font-weight:800;
+  position:relative;
+}
+
+/* خط سيبراني تحت العداد */
+.cyber-line{
+  position:relative;
+  height:3px;
+  margin:4px auto 0;
+  width:80%;
+  border-radius:2px;
+  background:linear-gradient(to right, transparent, #00ffff, transparent);
+  box-shadow:0 0 14px #00ffff, 0 0 24px #00ffff33;
+  animation:cyberGlow 2s ease-in-out infinite alternate;
+}
+@keyframes cyberGlow{
+  0%{transform:scaleX(0); opacity:0.3;}
+  50%{transform:scaleX(1); opacity:1;}
+  100%{transform:scaleX(0); opacity:0.3;}
+}
+
+.datetime{
+  margin:10px 0 14px;
+  font-size:18px;
+  font-weight:700;
+  color:#eaffff;
+}
+
+/* نص */
+.text{
+  font-size:16px;
+  line-height:1.9;
+  margin-bottom:14px;
+}
+.status{
+  display:inline-block;
+  padding:6px 16px;
+  border-radius:18px;
+  background:rgba(0,255,255,.12);
+  border:1px solid #00ffff;
+  animation:pulse 1.6s infinite;
+}
+@keyframes pulse{50%{box-shadow:0 0 18px #00ffff}}
+
+/* عنوان الشبكات */
+.network-title{
+  font-size:12px;
+  font-weight:700;
+  color:#00ffff;
+  margin-bottom:6px;
+  text-align:center; 
+}
+
+/* مربع الشبكات ثابت */
+.networks{
+  position:relative;
+  margin-top:4px;
+  padding:10px;
+  border-radius:12px;
+  background:rgba(0,255,255,.06);
+  border:1px solid rgba(0,255,255,.3);
+  overflow:hidden;
+  z-index:1;
+}
+
+/* وهج داخلي ثابت */
+.networks::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:12px;
+  background:radial-gradient(circle, rgba(0,255,255,.35) 0%, rgba(0,255,255,.1) 70%, transparent 100%);
+  pointer-events:none;
+  z-index:0;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  position:relative;
+  z-index:1;
+}
+td{
+  padding:4px;
+  font-size:12px;
+  border:1px solid rgba(0,255,255,.2);
+  border-radius:6px;
+}
+
+/* التذييل */
+.footer{
+  margin-top:14px;
+  font-size:12px;
+}
+.phone{color:#00ffff;font-weight:700}
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+
+<div class="panel">
+
+  <div class="logo-loader">
+    <div class="loader-ring"></div>
+    <div class="logo-content">
+      <div class="signal">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="logo-text">
+        <div class="emad">EMAD</div>
+        <div class="wifi">WIFI</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="percent" id="percent">0%</div>
+  <div class="cyber-line"></div>
+  <div class="datetime" id="datetime"></div>
+
+  <div class="text">
+    جاري إعادة تأهيل الشبكة<br>
+    وسيتم الاتصال بالإنترنت قريبًا
+  </div>
+
+  <div class="status">SYSTEM ONLINE SOON</div>
+
+  <!-- عنوان الشبكات -->
+  <div class="network-title">الشبكات المرتبطة بالخادم الآن</div>
+  <div class="networks">
+    <table>
+      <tr><td>Emad-Control</td><td>E-1</td><td>E-2</td></tr>
+      <tr><td>E-3</td><td>E-4</td><td>E-5</td></tr>
+      <tr><td>E-6</td><td>E-7</td><td>E-8</td></tr>
+      <tr><td>Yamen-5G</td><td>E-5G</td><td>Emad-Wifi</td></tr>
+    </table>
+  </div>
+
+  <div class="footer">
+    إدارة EMAD-WIFI<br>
+    <span class="phone">0598778415</span>
+  </div>
+
+</div>
+
+<script>
+// عداد متذبذب للعرض
+let percentElem = document.getElementById('percent');
+let value = 0;
+let increasing = true;
+
+function animatePercent(){
+  if(increasing){
+    value+=Math.random()*2;
+    if(value>=100){ value=100; increasing=false; }
+  } else {
+    value-=Math.random()*2;
+    if(value<=0){ value=0; increasing=true; }
+  }
+  percentElem.textContent = Math.round(value) + '%';
+  requestAnimationFrame(animatePercent);
+}
+animatePercent();
+
+// عرض الوقت والتاريخ
+function updateDateTime(){
+  const dtElem = document.getElementById('datetime');
+  const now = new Date();
+  dtElem.textContent = now.toLocaleString('en-US',{hour12:false});
+}
+setInterval(updateDateTime,1000);
+updateDateTime();
+</script>
+
+<!-- نغمة جرافيكس هادئة ومتناسقة -->
+<audio id="cyberTone" autoplay loop>
+  <source src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA..." type="audio/wav">
+</audio>
+
+</body>
+</html>
